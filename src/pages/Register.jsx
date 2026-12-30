@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import Layout from "../components/Layout"
-import { URLBACKEND } from "../constants"
+import { API_URL } from "../config/env"
 
 const Register = () => {
 
@@ -24,7 +24,7 @@ const Register = () => {
 
     try {
 
-      const response = await fetch(`${URLBACKEND}/auth/register`, {
+      const response = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

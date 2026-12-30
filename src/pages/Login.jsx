@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom"
 import Layout from "../components/Layout"
 import { useAuth } from "../context/AuthContext"
 import { useState } from "react"
-import { URLBACKEND } from "../constants"
+import { API_URL } from "../config/env"
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: "", password: "" })
@@ -17,7 +17,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault()
     try {
-      const response = await fetch(`${URLBACKEND}/auth/login`, {
+      const response = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)

@@ -2,7 +2,7 @@ import { useState } from "react"
 import Layout from "../components/Layout"
 import { useAuth } from "../context/AuthContext"
 import { useNavigate } from "react-router-dom"
-import { URLBACKEND } from "../constants"
+import { API_URL } from "../config/env"
 
 const AddProduct = () => {
   const [formData, setFormData] = useState({
@@ -49,7 +49,7 @@ const AddProduct = () => {
     data.append("img", formData.img)
 
     try {
-      const response = await fetch(`${URLBACKEND}/products`, {
+      const response = await fetch(`${API_URL}/products`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
         body: data

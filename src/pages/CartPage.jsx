@@ -2,7 +2,7 @@ import { useState } from "react"
 import Layout from "../components/Layout"
 import { useCart } from "../context/CartContext"
 import { useAuth } from "../context/AuthContext"
-import { URLBACKEND } from "../constants"
+import { API_URL } from "../config/env"
 import { useNavigate } from "react-router-dom"
 
 const CartPage = () => {
@@ -28,7 +28,7 @@ const CartPage = () => {
 
     try {
 
-      const response = await fetch(`${URLBACKEND}/orders`, {
+      const response = await fetch(`${API_URL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -216,7 +216,7 @@ const CartPage = () => {
                             src={
   product.image?.startsWith("http")
     ? product.image
-    : `${URLBACKEND}/uploads/${product.image}`
+    : `${API_URL}/uploads/${product.image}`
 }
                             alt={product.name}
                             style={{

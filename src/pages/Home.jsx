@@ -3,10 +3,9 @@ import Layout from "../components/Layout"
 import UpdateProduct from "../components/UpdateProduct"
 import { useAuth } from "../context/AuthContext"
 import ToastMessage from "../components/ToastMessage.jsx"
-import { URLBACKEND } from "../constants"
+import { API_URL } from "../config/env"
 import { useCart } from "../context/CartContext"
-import ChatPopup from "../pages/ChatPopup"
-import AddProduct from "../pages/AddProduct"
+
 const Home = () => {
   const initialErrorState = {
     success: null,
@@ -27,7 +26,7 @@ const Home = () => {
   const fetchingProducts = async (query = "") => {
     setResponseServer(initialErrorState)
     try {
-      const response = await fetch(`${URLBACKEND}/products?${query}`)
+      const response = await fetch(`${API_URL}/products?${query}`)
       const dataProducts = await response.json()
       setProducts(Array.isArray(dataProducts?.data) ? dataProducts.data.reverse() : [])
       setResponseServer({ success: true, notification: "Éxito al cargar los productos", error: { ...responseServer.error, fetch: true } })
@@ -41,7 +40,7 @@ const Home = () => {
   const deleteProduct = async (id) => {
     if (!confirm("¿Seguro que querés borrar el producto?")) return
     try {
-      const response = await fetch(`${URLBACKEND}/products/${id}`, {
+      const response = await fetch(`${API_URL}/products/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` }
       })
@@ -203,7 +202,7 @@ const Home = () => {
     src={
   p.image?.startsWith("http")
     ? p.image
-    : `${URLBACKEND}/uploads/${p.image}`
+    : `${API_URL}/uploads/${p.image}`
 }
     alt={p.name}
     style={{

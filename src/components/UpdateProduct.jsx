@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useAuth } from "../context/AuthContext"
-import { URLBACKEND } from "../constants"
+import { API_URL } from "../config/env"
 
 const UpdateProduct = ({ product, onClose, onUpdate }) => {
 
@@ -49,7 +49,7 @@ const UpdateProduct = ({ product, onClose, onUpdate }) => {
       }
 
       const response = await fetch(
-        `${URLBACKEND}/products/${product._id}`,
+        `${API_URL}/products/${product._id}`,
         {
           method: "PATCH",
           headers: {
@@ -206,7 +206,7 @@ const UpdateProduct = ({ product, onClose, onUpdate }) => {
                     src={
                       product.image?.startsWith("http")
                         ? product.image
-                        : `${URLBACKEND}/uploads/${product.image}`
+                        : `${API_URL}/uploads/${product.image}`
                     }
                     alt={product.name}
                     style={{

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom"
 import Layout from "../components/Layout"
-import { URLBACKEND } from "../constants"
+import { API_URL } from "../config/env"
 import { useCart } from "../context/CartContext"
 
 const ProductPage = () => {
@@ -11,7 +11,7 @@ const ProductPage = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const response = await fetch(`${URLBACKEND}/products/${id}`)
+        const response = await fetch(`${API_URL}/products/${id}`)
         const data = await response.json()
         setProduct(data.data)
       } catch (error) {
@@ -31,7 +31,7 @@ const ProductPage = () => {
         {/* 👇 IMAGEN */}
         {product.img && (
           <img
-            src={`${URLBACKEND}/uploads/${product.img}`}
+            src={`${API_URL}/uploads/${product.img}`}
             alt={product.name}
             style={{ width: "300px", objectFit: "cover" }}
           />
