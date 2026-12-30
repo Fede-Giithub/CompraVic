@@ -199,12 +199,20 @@ const Home = () => {
                   transition: "box-shadow 0.2s",
                 }}>
                   {p.image && (
-                    <img
-                      src={p.image}
-                      alt={p.name}
-                      style={{ width: "100%", height: "200px", objectFit: "cover" }}
-                    />
-                  )}
+  <img
+    src={
+  p.image?.startsWith("http")
+    ? p.image
+    : `${URLBACKEND}/uploads/${p.image}`
+}
+    alt={p.name}
+    style={{
+      width: "100%",
+      height: "200px",
+      objectFit: "cover"
+    }}
+  />
+)}
 
                   <div style={{ padding: "1rem 1.1rem", flex: 1, display: "flex", flexDirection: "column", gap: "0.4rem" }}>
                     <h5 style={{ margin: 0, fontSize: "1rem", fontWeight: 600, color: "#1b4332" }}>

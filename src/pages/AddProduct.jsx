@@ -170,6 +170,21 @@ const AddProduct = () => {
                     cursor: "pointer",
                   }}
                 />
+                 {/* Preview imagen */}
+  {formData.img && (
+    <img
+      src={URL.createObjectURL(formData.img)}
+      alt="preview"
+      style={{
+        width: "140px",
+        marginTop: "10px",
+        borderRadius: "10px",
+        border: "1px solid #b7e4c7",
+        objectFit: "cover"
+      }}
+    />
+  )}
+
               </div>
 
               <button
